@@ -1,6 +1,6 @@
-function create_laplacian()
+function create_laplacian(n)
 %construct the nxn discrete laplacian matrix
-n = 5;
+
 I_n = eye(n); % build the nxn identity matrix
 
 my_Laplacian = circshift(I_n, -1);
