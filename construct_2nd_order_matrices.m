@@ -14,10 +14,10 @@
 %K_mat: the n x n stiffness matrix
 function [M_mat,K_mat] = construct_2nd_order_matrices(string_params)
 
-q = create_laplacian(string_params.n;
+q = create_laplacian(string_params);
 
 M_mat = (string_params.M ./ string_params.n) .* eye(string_params.n);
 
-K_mat = (string_params.Tf ./ string_params.dx) .*q;
+K_mat = -(string_params.Tf ./ string_params.dx) .*q;
 
 end

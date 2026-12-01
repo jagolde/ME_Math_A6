@@ -29,7 +29,7 @@ dUfdt = dUfdt_func(t);
 
 d2Udt2 = zeros(n, 1);
 d2Udt2(1) = (Tf/dx*(0 - 2*U(1) + U(2)) + c/dx * (0 - 2*dUdt(1) + dUdt(2)))/(M/n);
-d2Udt2(end) = (Tf/dx*(U(end-1) - 2*U(end) + 0) + c/dx * (dUdt(end-1) - 2*dUdt(1) + 0))/(M/n);
+d2Udt2(end) = (Tf/dx*(U(end-1) - 2*U(end) + Uf) + c/dx * (dUdt(end-1) - 2*dUdt(1) + dUfdt))/(M/n);
 for i = 2:n-1
     d2Udt2(i) = (Tf/dx * (U(i-1) - 2*U(i) + U(i+1)) + c/dx *(dUdt(i-1) - 2*dUdt(i) + dUdt(i+1)))/(M/n);
 end
